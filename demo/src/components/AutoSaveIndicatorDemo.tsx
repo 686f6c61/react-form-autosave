@@ -8,16 +8,16 @@
  * Shows different ways to display save status to users
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useFormPersist, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 
-interface ArticleData {
+type ArticleData = {
   title: string;
   content: string;
   tags: string;
   category: string;
-}
+};
 
 const initialArticle: ArticleData = {
   title: '',

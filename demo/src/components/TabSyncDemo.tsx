@@ -12,11 +12,11 @@ import { useFormPersist, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
-interface FormData {
+type FormData = {
   note: string;
   priority: string;
   tags: string;
-}
+};
 
 const initialState: FormData = {
   note: '',

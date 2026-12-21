@@ -198,7 +198,7 @@ export function createTestWrapper(
   defaults: Record<string, unknown> = {}
 ): React.FC<{ children: React.ReactNode }> {
   // We import dynamically to avoid circular dependencies
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { FormPersistProvider } = require('../components/FormPersistProvider');
 
   return function TestWrapper({ children }: { children: React.ReactNode }) {

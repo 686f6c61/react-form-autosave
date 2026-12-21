@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-ROOT_URL="${1:-https://react-form-autosave.onrender.com}"
+ROOT_URL="${1:-https://react-form-autosave.686f6c61.dev}"
 ROOT_URL="${ROOT_URL%/}"
 
 tmp_dir="$(mktemp -d)"

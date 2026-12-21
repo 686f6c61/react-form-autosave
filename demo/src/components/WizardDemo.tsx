@@ -7,28 +7,28 @@
  * Multi-step wizard demo with step-by-step persistence
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useFormPersist, clearGroup, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
-interface Step1Data {
+type Step1Data = {
   firstName: string;
   lastName: string;
   email: string;
-}
+};
 
-interface Step2Data {
+type Step2Data = {
   company: string;
   role: string;
   experience: string;
-}
+};
 
-interface Step3Data {
+type Step3Data = {
   interests: string[];
   newsletter: boolean;
   comments: string;
-}
+};
 
 const step1Initial: Step1Data = { firstName: '', lastName: '', email: '' };
 const step2Initial: Step2Data = { company: '', role: '', experience: '' };

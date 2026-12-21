@@ -8,7 +8,7 @@
  * Shows how persisted data automatically expires after a set time
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useFormPersist } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
@@ -19,11 +19,11 @@ interface CartItem {
   price: number;
 }
 
-interface CartData {
+type CartData = {
   items: CartItem[];
   promoCode: string;
   notes: string;
-}
+};
 
 const initialCart: CartData = {
   items: [
