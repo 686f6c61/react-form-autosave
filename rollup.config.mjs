@@ -14,7 +14,7 @@ import typescript from '@rollup/plugin-typescript';
 import terser from '@rollup/plugin-terser';
 import dts from 'rollup-plugin-dts';
 
-const external = ['react', 'react-dom'];
+const external = (id) => /^(react|react-dom)(\/|$)/.test(id);
 
 const plugins = [
   resolve(),

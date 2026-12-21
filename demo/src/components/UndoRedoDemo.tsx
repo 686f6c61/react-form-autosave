@@ -11,10 +11,10 @@ import React from 'react';
 import { useFormPersist, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 
-interface FormData {
+type FormData = {
   title: string;
   content: string;
-}
+};
 
 const initialState: FormData = {
   title: '',

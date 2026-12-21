@@ -8,13 +8,13 @@
  * Shows how to handle form schema changes with version migrations
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useFormPersist } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
 // Current schema (version 2)
-interface UserProfileV2 {
+type UserProfileV2 = {
   fullName: string; // V2: Combined first + last name
   email: string;
   phone: string;
@@ -29,7 +29,7 @@ interface UserProfileV2 {
     notifications: boolean;
     theme: 'light' | 'dark'; // V2: Added in version 2
   };
-}
+};
 
 // Old schema (version 1) - for reference
 interface UserProfileV1 {

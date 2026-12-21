@@ -7,7 +7,6 @@
  * Features section showcasing library capabilities
  */
 
-import React from 'react';
 import { styles } from '../styles';
 
 interface Feature {

@@ -1256,7 +1256,7 @@ describe('useFormPersistObject', () => {
   it('should return object-based interface', () => {
     const { result } = renderHook(() => {
       // Dynamic import to test this function
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { useFormPersistObject } = require('../hooks/useFormPersist');
       return useFormPersistObject('object-test', initialState);
     });
@@ -1271,7 +1271,7 @@ describe('useFormPersistObject', () => {
 
   it('should update state via object interface', () => {
     const { result } = renderHook(() => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { useFormPersistObject } = require('../hooks/useFormPersist');
       return useFormPersistObject('object-update-test', initialState);
     });

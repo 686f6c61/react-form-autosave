@@ -1,7 +1,7 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 
-# Build-time public identifier de GlitchTip. Se recibe desde Coolify.
+# Public GlitchTip project identifier in the static demo bundle.
 ARG VITE_GLITCHTIP_DSN
 ENV VITE_GLITCHTIP_DSN=$VITE_GLITCHTIP_DSN
 
@@ -12,14 +12,9 @@ WORKDIR /app/demo
 RUN npm ci
 RUN npm run build
 
-FROM nginx/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine@sha256:7ed6972cf804e680256d3dabe6e60e74eb47ea5ca385e9bb82e49d534cc9d6c5
 COPY --from=build /app/demo/dist /usr/share/nginx/html
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
-USER root
-RUN chown -R 101:101 /usr/share/nginx/html /etc/nginx/conf.d/default.conf \
-    && find /usr/share/nginx/html -type d -exec chmod 755 {} \; \
-    && find /usr/share/nginx/html -type f -exec chmod 644 {} \; \
-    && chmod 644 /etc/nginx/conf.d/default.conf
 USER 101
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

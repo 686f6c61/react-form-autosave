@@ -5,20 +5,22 @@
   "description": "Demo application for react-form-autosave library",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/create-docs-route.mjs",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build && node scripts/create-docs-route.mjs",
+    "preview": "vite preview",
+    "test:browser": "playwright test"
   },
   "dependencies": {
-    "@sentry/browser": "^10.47.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@sentry/browser": "^11.29.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-form-autosave": "file:.."
   },
   "devDependencies": {
-    "@types/react": "^18.2.64",
-    "@types/react-dom": "^18.2.21",
-    "@vitejs/plugin-react": "^4.4.1",
-    "typescript": "^5.4.2",
-    "vite": "^6.4.0"
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5"
   }
 }

@@ -12,11 +12,11 @@ import { useFormPersist, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
-interface FormData {
+type FormData = {
   name: string;
   email: string;
   message: string;
-}
+};
 
 const initialState: FormData = {
   name: '',
@@ -41,7 +41,7 @@ export function SimpleFormDemo() {
   };
 
   const handleSubmit = actions.withClear(async () => {
-    showToast(`Submitted: ${formData.name || 'Unknown'} (${formData.email || 'no email'})`, {
+    showToast(`Demo submitted locally. Nothing was sent.`, {
       variant: 'success',
     });
     return true;
@@ -52,7 +52,8 @@ export function SimpleFormDemo() {
       <h2 style={styles.demoTitle}>Simple Contact Form</h2>
       <p style={styles.demoDescription}>
         Type in the fields below and close/refresh the page. Your data will be
-        restored automatically. The form auto-saves 500ms after you stop typing.
+        restored from this browser. Saving starts 500 ms after you stop typing.
+        Use sample details: the demo does not send this form to a server.
       </p>
 
       <form

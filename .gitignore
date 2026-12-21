@@ -46,3 +46,7 @@ yarn-error.log*
 # ====================
 *.tgz
 .npmrc
+
+# Playwright artifacts
+test-results/
+playwright-report/

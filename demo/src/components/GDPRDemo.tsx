@@ -12,11 +12,11 @@ import { useFormPersist, AutoSaveIndicator, clearGroup } from 'react-form-autosa
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
-interface FormData {
+type FormData = {
   name: string;
   email: string;
   feedback: string;
-}
+};
 
 const initialState: FormData = {
   name: '',

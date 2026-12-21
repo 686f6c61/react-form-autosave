@@ -12,7 +12,7 @@ import { useFormPersist, AutoSaveIndicator } from 'react-form-autosave';
 import { styles } from '../styles';
 import { showToast } from '../utils/toast';
 
-interface CheckoutData {
+type CheckoutData = {
   // Shipping info (persisted)
   fullName: string;
   address: string;
@@ -23,7 +23,7 @@ interface CheckoutData {
   cardNumber: string;
   cardExpiry: string;
   cardCvc: string;
-}
+};
 
 const initialState: CheckoutData = {
   fullName: '',
